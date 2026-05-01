@@ -1,0 +1,125 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-white p-3 rounded-pill shadow-sm mb-4">
+        <li class="breadcrumb-item"><a href="/admin">Painel Admin</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Editar Usuário</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-dark text-white fw-bold py-3">
+                <i class="fas fa-user-edit"></i> Alterar Informações: {{userToEdit.name}}
+            </div>
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 p-3 rounded-4 border bg-light">
+                    <div>
+                        <div class="fw-bold mb-1">Status da Conta</div>
+                        <div class="text-muted small">
+                            {{#if userToEdit.isActive}}
+                                A conta está ativa e pode acessar normalmente o sistema.
+                            {{else}}
+                                A conta está inativa e o usuário não conseguirá fazer login.
+                            {{/if}}
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span class="badge {{#if userToEdit.isActive}}bg-success{{else}}bg-secondary{{/if}} fs-6 px-3 py-2">
+                            {{#if userToEdit.isActive}}Ativa{{else}}Inativa{{/if}}
+                        </span>
+                        <form action="/admin/users/{{userToEdit.id}}/toggle-active" method="POST" onsubmit="return confirm('{{#if userToEdit.isActive}}Deseja deixar esta conta inativa?{{else}}Deseja reativar esta conta?{{/if}}');">
+                            <button type="submit" class="btn {{#if userToEdit.isActive}}btn-outline-danger{{else}}btn-outline-success{{/if}} rounded-pill px-4">
+                                <i class="fas {{#if userToEdit.isActive}}fa-user-slash{{else}}fa-user-check{{/if}}"></i>
+                                {{#if userToEdit.isActive}}Inativar Conta{{else}}Reativar Conta{{/if}}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <form action="/admin/users/{{userToEdit.id}}/update" method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Nome Completo</label>
+                            <input type="text" name="name" class="form-control" value="{{userToEdit.name}}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">E-mail</label>
+                            <input type="email" name="email" class="form-control" value="{{userToEdit.email}}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">CPF (Apenas números)</label>
+                            <input type="text" name="cpf" class="form-control" value="{{userToEdit.cpf}}" pattern="[0-9]*" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Cargo / Role</label>
+                            <select name="role" class="form-select">
+                                <option value="student" {{#if (eq userToEdit.role 'student')}}selected{{/if}}>Aluno</option>
+                                <option value="teacher" {{#if (eq userToEdit.role 'teacher')}}selected{{/if}}>Professor (Admin)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12">
+                            <hr>
+                            <label class="form-label fw-bold">Nova Senha</label>
+                            <input type="password" name="password" class="form-control" placeholder="Deixe em branco para manter a atual">
+                            <small class="text-muted">Preencha apenas se desejar alterar a senha do usuário.</small>
+                        </div>
+                        <div class="col-md-12 mt-4">
+                            <button type="submit" class="btn btn-primary rounded-pill px-5 shadow-sm">
+                                <i class="fas fa-save"></i> Atualizar Usuário
+                            </button>
+                            <a href="/admin" class="btn btn-link text-muted">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {{!-- Card: Data de Acesso ao Conteúdo --}}
+        <div class="card shadow-sm border-0 rounded-4 mt-4">
+            <div class="card-header bg-warning text-dark fw-bold py-3">
+                <i class="fas fa-calendar-check"></i> Marco Temporal de Acesso ao Conteúdo
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted mb-3">
+                    Defina a partir de qual data o usuário poderá visualizar matérias. Apenas aulas criadas 
+                    <strong>na mesma data ou após</strong> este marco serão exibidas. Deixe o campo vazio 
+                    para remover a restrição e liberar todo o conteúdo.
+                </p>
+                <form action="/admin/users/{{userToEdit.id}}/content-date" method="POST">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-7">
+                            <label class="form-label fw-bold" for="contentAccessDate">Data de Permissão de Acesso</label>
+                            <input 
+                                type="date" 
+                                id="contentAccessDate"
+                                name="contentAccessDate" 
+                                class="form-control form-control-lg" 
+                                value="{{userToEdit.contentAccessDate}}"
+                            >
+                            <small class="text-muted">
+                                {{#if userToEdit.contentAccessDate}}
+                                    Restrição atual: <strong>{{userToEdit.contentAccessDate}}</strong>
+                                {{else}}
+                                    Sem restrição — o usuário vê todas as matérias.
+                                {{/if}}
+                            </small>
+                        </div>
+                        <div class="col-md-5 d-flex gap-2 flex-wrap">
+                            <button type="submit" class="btn btn-warning rounded-pill px-4 shadow-sm fw-bold">
+                                <i class="fas fa-calendar-alt"></i> Salvar Data
+                            </button>
+                            <button type="submit" form="form-clear-date" class="btn btn-outline-secondary rounded-pill px-4">
+                                <i class="fas fa-times-circle"></i> Remover Restrição
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                {{!-- Hidden form to clear the date --}}
+                <form id="form-clear-date" action="/admin/users/{{userToEdit.id}}/content-date" method="POST">
+                    <input type="hidden" name="contentAccessDate" value="">
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

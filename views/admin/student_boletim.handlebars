@@ -1,0 +1,259 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-white p-3 rounded-pill shadow-sm mb-4">
+        <li class="breadcrumb-item"><a href="/admin">Painel Admin</a></li>
+        <li class="breadcrumb-item"><a href="/admin">Alunos</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Boletim: {{student.name}}</li>
+    </ol>
+</nav>
+
+{{#if success_msg}}
+<div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm mb-4">
+    <i class="fas fa-check-circle me-2"></i>{{success_msg}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{{/if}}
+{{#if error_msg}}
+<div class="alert alert-danger alert-dismissible fade show rounded-4 shadow-sm mb-4">
+    <i class="fas fa-exclamation-triangle me-2"></i>{{error_msg}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{{/if}}
+
+<!-- Header do Aluno -->
+<div class="sb-student-header mb-5">
+    <div class="d-flex align-items-center gap-4">
+        <div class="sb-avatar">{{student.name.[0]}}</div>
+        <div>
+            <h1 class="sb-student-name mb-1">{{student.name}}</h1>
+            <p class="sb-student-info mb-0">
+                <i class="fas fa-id-card me-1 text-muted"></i> CPF: {{student.cpf}}
+                &nbsp;·&nbsp;
+                <i class="fas fa-envelope me-1 text-muted"></i> {{student.email}}
+            </p>
+            <span class="admin-badge mt-1"><i class="fas fa-shield-alt me-1"></i> Edição de Notas</span>
+        </div>
+    </div>
+</div>
+
+<!-- Boletim por Matéria -->
+{{#if boletimData.length}}
+{{#each boletimData}}
+<div class="sb-course-card mb-4">
+    <div class="sb-course-header">
+        <div class="d-flex align-items-center gap-3">
+            <div class="sb-course-icon"><i class="fas fa-book-open"></i></div>
+            <div>
+                <h2 class="sb-course-title mb-0">{{this.title}}</h2>
+                <small class="text-white-50">Matéria</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="sb-course-body">
+        {{#if this.hasExams}}
+        <div class="table-responsive">
+            <table class="sb-table">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-file-alt me-2"></i>Avaliação</th>
+                        <th class="text-center">Nota Mín.</th>
+                        <th class="text-center">Nota Atual</th>
+                        <th class="text-center">Situação</th>
+                        <th class="text-center" style="min-width: 200px;">
+                            <i class="fas fa-pen me-1"></i> Alterar Nota
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each this.exams}}
+                    <tr class="sb-row">
+                        <td class="exam-name-cell">
+                            <span class="exam-name-txt">{{this.title}}</span>
+                        </td>
+                        <td class="text-center">
+                            <span class="min-badge">{{this.passingScore}}%</span>
+                        </td>
+                        <td class="text-center">
+                            {{#if this.score}}
+                            <span class="current-score">{{this.score}}%</span>
+                            {{else}}
+                            <span class="text-muted small">—</span>
+                            {{/if}}
+                        </td>
+                        <td class="text-center">
+                            {{#if (eq this.status 'not_taken')}}
+                            <span class="sp-pill sp-notdone"><i class="fas fa-minus-circle me-1"></i>Não Realizada</span>
+                            {{else if (eq this.status 'in_progress')}}
+                            <span class="sp-pill sp-progress"><i class="fas fa-spinner me-1"></i>Em Andamento</span>
+                            {{else}}
+                            {{#if this.score}}
+                                {{!-- Calculamos aprovação aqui --}}
+                                <span class="sp-pill {{#if (gte (toFloat this.score) (toFloat this.passingScore))}}sp-approved{{else}}sp-failed{{/if}}">
+                                    {{#if (gte (toFloat this.score) (toFloat this.passingScore))}}
+                                    <i class="fas fa-check-circle me-1"></i>Aprovado
+                                    {{else}}
+                                    <i class="fas fa-times-circle me-1"></i>Reprovado
+                                    {{/if}}
+                                </span>
+                            {{/if}}
+                            {{/if}}
+                        </td>
+                        <td class="text-center">
+                            {{#if this.submissionId}}
+                            <!-- Tem submissão: formulário de edição -->
+                            <form action="/admin/students/{{@root.student.id}}/grade" method="POST"
+                                class="d-flex align-items-center justify-content-center gap-2 grade-form">
+                                <input type="hidden" name="submissionId" value="{{this.submissionId}}">
+                                <div class="grade-input-wrap">
+                                    <input type="number" name="score" min="0" max="100" step="0.1"
+                                        class="form-control form-control-sm grade-input"
+                                        value="{{this.score}}"
+                                        placeholder="0-100">
+                                    <span class="grade-pct">%</span>
+                                </div>
+                                <button type="submit" class="btn-save-grade" title="Salvar nota">
+                                    <i class="fas fa-save"></i>
+                                </button>
+                            </form>
+                            {{else}}
+                            <span class="text-muted small">
+                                <i class="fas fa-info-circle me-1"></i>Sem submissão
+                            </span>
+                            {{/if}}
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        {{else}}
+        <div class="text-center py-4 text-muted">
+            <i class="fas fa-clipboard-list me-2"></i>Nenhuma avaliação nesta matéria.
+        </div>
+        {{/if}}
+    </div>
+</div>
+{{/each}}
+
+{{else}}
+<div class="text-center py-5">
+    <i class="fas fa-inbox fa-3x text-muted opacity-25 mb-3"></i>
+    <p class="text-muted">Nenhum curso ou avaliação cadastrado ainda.</p>
+</div>
+{{/if}}
+
+<style>
+/* ===== STUDENT BOLETIM ADMIN PAGE ===== */
+.sb-student-header {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.sb-avatar {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; font-weight: 800; color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(26,115,232,0.4);
+}
+.sb-student-name { font-size: 1.7rem; font-weight: 800; color: #fff; }
+.sb-student-info { color: #94a3b8; font-size: 0.88rem; }
+.admin-badge {
+    display: inline-block;
+    background: rgba(26,115,232,0.25);
+    color: #60a5fa;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+/* Course Cards */
+.sb-course-card {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.06);
+}
+.sb-course-header {
+    background: linear-gradient(135deg, #374151, #1f2937);
+    padding: 18px 24px;
+}
+.sb-course-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1rem;
+}
+.sb-course-title { font-size: 1.05rem; font-weight: 700; color: #fff; }
+.sb-course-body { background: #fff; }
+
+/* Table */
+.sb-table { width: 100%; border-collapse: collapse; }
+.sb-table thead tr { background: #f8faff; border-bottom: 2px solid #e8eef8; }
+.sb-table thead th {
+    padding: 13px 18px; font-size: 0.75rem;
+    font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.6px; color: #4a5568;
+}
+.sb-row { border-bottom: 1px solid #f0f4fb; transition: background 0.2s; }
+.sb-row:last-child { border-bottom: none; }
+.sb-row:hover { background: #f7f9ff; }
+.sb-table td { padding: 14px 18px; vertical-align: middle; }
+.exam-name-txt { font-weight: 600; color: #1a1a2e; }
+.min-badge {
+    background: #e8eef8; color: #1a73e8;
+    border-radius: 20px; padding: 3px 10px;
+    font-size: 0.8rem; font-weight: 700;
+}
+.current-score { font-weight: 800; font-size: 1rem; color: #1a1a2e; }
+
+/* Status Pills */
+.sp-pill {
+    display: inline-flex; align-items: center;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 0.78rem; font-weight: 600;
+}
+.sp-notdone  { background: #f3f4f6; color: #6b7280; }
+.sp-progress { background: #fef3c7; color: #92400e; }
+.sp-approved { background: #d1fae5; color: #065f46; }
+.sp-failed   { background: #fee2e2; color: #991b1b; }
+
+/* Grade Input */
+.grade-input-wrap {
+    position: relative; display: flex; align-items: center;
+}
+.grade-input {
+    width: 80px;
+    border-radius: 10px !important;
+    border: 2px solid #e5e7eb;
+    font-weight: 700; font-size: 0.9rem;
+    padding-right: 24px !important;
+    transition: border-color 0.2s;
+}
+.grade-input:focus { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,0.15); }
+.grade-pct {
+    position: absolute; right: 8px;
+    color: #9ca3af; font-size: 0.8rem; font-weight: 700;
+}
+.btn-save-grade {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    color: #fff; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(26,115,232,0.3);
+}
+.btn-save-grade:hover {
+    background: linear-gradient(135deg, #0d47a1, #083693);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26,115,232,0.4);
+}
+</style>

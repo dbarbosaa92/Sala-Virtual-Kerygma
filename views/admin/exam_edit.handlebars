@@ -1,0 +1,288 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-white p-3 rounded-pill shadow-sm mb-4">
+        <li class="breadcrumb-item"><a href="/admin">Painel Admin</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Editar Prova: {{exam.title}}</li>
+    </ol>
+</nav>
+
+{{#if success_msg}}
+<div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm mb-4">
+    <i class="fas fa-check-circle me-2"></i>{{success_msg}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{{/if}}
+{{#if error_msg}}
+<div class="alert alert-danger alert-dismissible fade show rounded-4 shadow-sm mb-4">
+    <i class="fas fa-exclamation-triangle me-2"></i>{{error_msg}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{{/if}}
+
+<div class="row g-4">
+
+    <!-- Card: Info da Prova -->
+    <div class="col-12">
+        <div class="exam-info-card">
+            <div class="exam-info-header">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="exam-icon-wrap"><i class="fas fa-file-alt"></i></div>
+                    <div>
+                        <h1 class="exam-page-title mb-0">{{exam.title}}</h1>
+                        <p class="exam-page-sub mb-0">
+                            <i class="fas fa-clock me-1"></i>{{exam.durationMinutes}} min
+                            &nbsp;·&nbsp;
+                            <i class="fas fa-bullseye me-1"></i>Nota mínima: {{exam.passingScore}}%
+                            &nbsp;·&nbsp;
+                            <i class="fas fa-question-circle me-1"></i>{{exam.questions.length}} questões
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coluna Esquerda: Adicionar Questão -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm border-0 rounded-4 sticky-top" style="top: 1.5rem;">
+            <div class="card-header bg-primary text-white fw-bold py-3 rounded-top-4">
+                <i class="fas fa-plus-circle me-2"></i> Nova Questão
+            </div>
+            <div class="card-body p-4">
+                <form action="/admin/exams/{{exam.id}}/questions" method="POST" id="questionForm">
+                    <!-- Texto da Questão -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Enunciado da Questão <span class="text-danger">*</span></label>
+                        <textarea name="questionText" class="form-control" rows="3"
+                            placeholder="Digite o enunciado da questão aqui..." required></textarea>
+                    </div>
+
+                    <!-- Alternativas -->
+                    <label class="form-label fw-bold mb-3">
+                        Alternativas <span class="text-muted fw-normal">(marque a correta)</span>
+                    </label>
+
+                    <div class="alternatives-list mb-4">
+                        <!-- A -->
+                        <div class="alt-row mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="alt-radio-wrap">
+                                    <input type="radio" name="correctOption" value="A" id="corrA" class="alt-radio" required>
+                                    <label for="corrA" class="alt-letter alt-a">A</label>
+                                </div>
+                                <input type="text" name="optionA" class="form-control"
+                                    placeholder="Alternativa A..." required>
+                            </div>
+                        </div>
+                        <!-- B -->
+                        <div class="alt-row mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="alt-radio-wrap">
+                                    <input type="radio" name="correctOption" value="B" id="corrB" class="alt-radio">
+                                    <label for="corrB" class="alt-letter alt-b">B</label>
+                                </div>
+                                <input type="text" name="optionB" class="form-control"
+                                    placeholder="Alternativa B..." required>
+                            </div>
+                        </div>
+                        <!-- C -->
+                        <div class="alt-row mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="alt-radio-wrap">
+                                    <input type="radio" name="correctOption" value="C" id="corrC" class="alt-radio">
+                                    <label for="corrC" class="alt-letter alt-c">C</label>
+                                </div>
+                                <input type="text" name="optionC" class="form-control"
+                                    placeholder="Alternativa C...">
+                            </div>
+                        </div>
+                        <!-- D -->
+                        <div class="alt-row">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="alt-radio-wrap">
+                                    <input type="radio" name="correctOption" value="D" id="corrD" class="alt-radio">
+                                    <label for="corrD" class="alt-letter alt-d">D</label>
+                                </div>
+                                <input type="text" name="optionD" class="form-control"
+                                    placeholder="Alternativa D...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-bold">
+                        <i class="fas fa-save me-2"></i> Salvar Questão
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coluna Direita: Lista de Questões -->
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white fw-bold py-3 border-bottom d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-list-ol me-2 text-primary"></i> Questões Cadastradas</span>
+                <span class="badge bg-primary rounded-pill">{{exam.questions.length}}</span>
+            </div>
+            <div class="card-body p-0">
+                {{#if exam.questions.length}}
+                <div class="questions-list">
+                    {{#each exam.questions}}
+                    <div class="question-card-item">
+                        <div class="question-num-badge">{{inc @index}}</div>
+                        <div class="question-content flex-grow-1">
+                            <p class="question-text mb-3">{{this.questionText}}</p>
+                            <div class="options-grid">
+                                <div class="option-item {{#if (eq this.correctOption 'A')}}option-correct{{/if}}">
+                                    <span class="opt-letter opt-a">A</span>
+                                    <span class="opt-text">{{this.optionA}}</span>
+                                    {{#if (eq this.correctOption 'A')}}<i class="fas fa-check-circle opt-check"></i>{{/if}}
+                                </div>
+                                <div class="option-item {{#if (eq this.correctOption 'B')}}option-correct{{/if}}">
+                                    <span class="opt-letter opt-b">B</span>
+                                    <span class="opt-text">{{this.optionB}}</span>
+                                    {{#if (eq this.correctOption 'B')}}<i class="fas fa-check-circle opt-check"></i>{{/if}}
+                                </div>
+                                {{#if this.optionC}}
+                                <div class="option-item {{#if (eq this.correctOption 'C')}}option-correct{{/if}}">
+                                    <span class="opt-letter opt-c">C</span>
+                                    <span class="opt-text">{{this.optionC}}</span>
+                                    {{#if (eq this.correctOption 'C')}}<i class="fas fa-check-circle opt-check"></i>{{/if}}
+                                </div>
+                                {{/if}}
+                                {{#if this.optionD}}
+                                <div class="option-item {{#if (eq this.correctOption 'D')}}option-correct{{/if}}">
+                                    <span class="opt-letter opt-d">D</span>
+                                    <span class="opt-text">{{this.optionD}}</span>
+                                    {{#if (eq this.correctOption 'D')}}<i class="fas fa-check-circle opt-check"></i>{{/if}}
+                                </div>
+                                {{/if}}
+                            </div>
+                        </div>
+                        <form action="/admin/exams/{{../exam.id}}/questions/{{this.id}}/delete" method="POST"
+                            onsubmit="return confirm('Remover esta questão?');" class="ms-2">
+                            <button type="submit" class="btn-delete-q">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                    {{/each}}
+                </div>
+                {{else}}
+                <div class="text-center py-5 text-muted">
+                    <i class="fas fa-question-circle fa-3x mb-3 opacity-25"></i>
+                    <p>Nenhuma questão cadastrada ainda.<br>Use o formulário ao lado para adicionar.</p>
+                </div>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.exam-info-card {
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(26,115,232,0.3);
+}
+.exam-info-header { padding: 24px 28px; }
+.exam-icon-wrap {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; color: #fff;
+    flex-shrink: 0;
+}
+.exam-page-title { font-size: 1.5rem; font-weight: 800; color: #fff; }
+.exam-page-sub { color: rgba(255,255,255,0.8); font-size: 0.85rem; margin-top: 4px; }
+
+/* Alternativas Radio Estilizado */
+.alt-radio { display: none; }
+.alt-letter {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    border: 2px solid transparent;
+}
+.alt-a { background: #eff6ff; color: #1a73e8; border-color: #bfdbfe; }
+.alt-b { background: #f0fdf4; color: #16a34a; border-color: #bbf7d0; }
+.alt-c { background: #fef9c3; color: #ca8a04; border-color: #fde68a; }
+.alt-d { background: #fdf2f8; color: #9333ea; border-color: #e9d5ff; }
+.alt-radio:checked + .alt-a { background: #1a73e8; color: #fff; border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,0.25); }
+.alt-radio:checked + .alt-b { background: #16a34a; color: #fff; border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.25); }
+.alt-radio:checked + .alt-c { background: #ca8a04; color: #fff; border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,0.25); }
+.alt-radio:checked + .alt-d { background: #9333ea; color: #fff; border-color: #9333ea; box-shadow: 0 0 0 3px rgba(147,51,234,0.25); }
+.alt-radio-wrap { display: flex; align-items: center; }
+
+/* Questions List */
+.questions-list { padding: 8px; }
+.question-card-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: #f8faff;
+    border: 1px solid #e8eef8;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 8px;
+    transition: all 0.2s;
+}
+.question-card-item:hover { background: #eff6ff; border-color: #bfdbfe; }
+.question-num-badge {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.8rem;
+}
+.question-text { font-weight: 600; color: #1a1a2e; font-size: 0.95rem; line-height: 1.5; }
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.option-item {
+    display: flex; align-items: center; gap: 8px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+}
+.option-correct {
+    background: #d1fae5;
+    border-color: #6ee7b7;
+}
+.opt-letter {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.7rem;
+}
+.opt-a { background: #dbeafe; color: #1d4ed8; }
+.opt-b { background: #dcfce7; color: #15803d; }
+.opt-c { background: #fef9c3; color: #a16207; }
+.opt-d { background: #f3e8ff; color: #7e22ce; }
+.opt-text { flex: 1; color: #374151; }
+.opt-check { color: #16a34a; margin-left: auto; }
+.btn-delete-q {
+    background: none; border: none;
+    color: #ef4444; font-size: 0.9rem;
+    opacity: 0.5; cursor: pointer;
+    transition: opacity 0.2s;
+    padding: 4px 8px;
+}
+.btn-delete-q:hover { opacity: 1; }
+</style>
+
+<script>
+// Quando o usuário clicar em uma letra, seleciona o radio correspondente
+document.querySelectorAll('.alt-letter').forEach(label => {
+    label.addEventListener('click', () => {
+        const radioId = label.getAttribute('for');
+        document.getElementById(radioId).checked = true;
+    });
+});
+</script>
+
+{{!-- Helper para index + 1 --}}

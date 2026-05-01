@@ -1,0 +1,357 @@
+<div class="boletim-sheet-page">
+    <section class="boletim-sheet-hero">
+        <div>
+            <span class="sheet-eyebrow">Boletim do aluno</span>
+            <h1 class="sheet-title">Planilha academica</h1>
+            <p class="sheet-subtitle">Todas as materias do curso em uma unica visao para acompanhar notas e situacao de {{name}}.</p>
+        </div>
+        <a href="/dashboard" class="sheet-back-link">
+            <i class="fas fa-arrow-left"></i> Voltar ao painel
+        </a>
+    </section>
+
+    {{#if boletimRows.length}}
+    <section class="sheet-summary-grid">
+        <article class="summary-card">
+            <span class="summary-label">Materias</span>
+            <strong class="summary-value">{{summary.totalSubjects}}</strong>
+        </article>
+        <article class="summary-card">
+            <span class="summary-label">Aprovadas</span>
+            <strong class="summary-value">{{summary.approvedSubjects}}</strong>
+        </article>
+        <article class="summary-card">
+            <span class="summary-label">Em andamento</span>
+            <strong class="summary-value">{{summary.inProgressSubjects}}</strong>
+        </article>
+        <article class="summary-card">
+            <span class="summary-label">Nao iniciadas</span>
+            <strong class="summary-value">{{summary.pendingSubjects}}</strong>
+        </article>
+    </section>
+
+    <section class="sheet-table-card">
+        <div class="sheet-table-header">
+            <div>
+                <h2>Boletim geral</h2>
+                <p>As materias ficam fixas na tabela e a nota do aluno muda conforme as avaliacoes sao realizadas.</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="sheet-table">
+                <thead>
+                    <tr>
+                        <th>Matéria</th>
+                        <th>Avaliações</th>
+                        <th>Nota mínima</th>
+                        <th>Nota do aluno</th>
+                        <th>Situação</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each boletimRows}}
+                    <tr>
+                        <td>
+                            <div class="subject-main">{{this.title}}</div>
+                            <div class="subject-subline">{{this.progressLabel}}</div>
+                        </td>
+                        <td>{{this.assessmentLabel}}</td>
+                        <td>{{this.minimumScore}}</td>
+                        <td class="sheet-score">{{this.score}}</td>
+                        <td>
+                            <span class="sheet-status {{this.statusClass}}">{{this.status}}</span>
+                        </td>
+                        <td>
+                            {{#if this.actionHref}}
+                            <a href="{{this.actionHref}}" class="sheet-action {{this.actionClass}}">
+                                {{this.actionLabel}}
+                            </a>
+                            {{else}}
+                            <span class="sheet-action-disabled">Sem ação</span>
+                            {{/if}}
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {{else}}
+    <div class="boletim-empty-state">
+        <div class="empty-icon">
+            <i class="fas fa-table"></i>
+        </div>
+        <h3>Nenhuma materia disponivel</h3>
+        <p>Quando o curso tiver materias cadastradas, elas aparecerao aqui em formato de planilha.</p>
+        <a href="/dashboard" class="sheet-back-link">
+            <i class="fas fa-arrow-left"></i> Voltar ao painel
+        </a>
+    </div>
+    {{/if}}
+</div>
+
+<style>
+.boletim-sheet-page {
+    max-width: 1280px;
+    margin: 0 auto;
+    color: #122033;
+}
+
+.boletim-sheet-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.sheet-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #2a5298;
+}
+
+.sheet-title {
+    margin: 0;
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.sheet-subtitle {
+    max-width: 760px;
+    margin: 12px 0 0;
+    color: #607086;
+    font-size: 1rem;
+}
+
+.sheet-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #d8e2ef;
+    color: #20446f;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sheet-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.summary-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+    border: 1px solid #dbe7f3;
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: 0 12px 30px rgba(31, 73, 125, 0.08);
+}
+
+.summary-label {
+    display: block;
+    color: #68809c;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.summary-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #16365f;
+}
+
+.sheet-table-card {
+    background: #ffffff;
+    border: 1px solid #dbe7f3;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(31, 73, 125, 0.10);
+}
+
+.sheet-table-header {
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid #e8eef5;
+    background: linear-gradient(180deg, #f7fbff 0%, #eef5fb 100%);
+}
+
+.sheet-table-header h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.sheet-table-header p {
+    margin: 0;
+    color: #607086;
+}
+
+.sheet-table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+}
+
+.sheet-table thead th {
+    padding: 16px 18px;
+    background: #eff5fb;
+    color: #4c6178;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 800;
+    border-bottom: 1px solid #dbe7f3;
+}
+
+.sheet-table tbody td {
+    padding: 18px;
+    border-bottom: 1px solid #ebf1f7;
+    vertical-align: middle;
+    background: #ffffff;
+}
+
+.sheet-table tbody tr:nth-child(even) td {
+    background: #fbfdff;
+}
+
+.sheet-table tbody tr:hover td {
+    background: #f3f8ff;
+}
+
+.subject-main {
+    font-weight: 800;
+    color: #16365f;
+}
+
+.subject-subline {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    color: #6d8198;
+}
+
+.sheet-score {
+    font-weight: 800;
+    color: #16365f;
+}
+
+.sheet-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 132px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.status-approved {
+    background: #ddf7e8;
+    color: #177245;
+}
+
+.status-failed {
+    background: #ffe2e0;
+    color: #b3362d;
+}
+
+.status-in-progress {
+    background: #fff1cd;
+    color: #a26a00;
+}
+
+.status-not-started,
+.status-no-exam {
+    background: #edf2f7;
+    color: #617284;
+}
+
+.sheet-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 132px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.88rem;
+}
+
+.action-primary {
+    background: #214f86;
+    color: #ffffff;
+}
+
+.action-warning {
+    background: #d98b00;
+    color: #ffffff;
+}
+
+.sheet-action-disabled {
+    color: #8b9aae;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.boletim-empty-state {
+    padding: 70px 24px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dbe7f3;
+    border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(31, 73, 125, 0.10);
+}
+
+.empty-icon {
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 20px;
+    border-radius: 24px;
+    background: #eef5fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #214f86;
+    font-size: 2rem;
+}
+
+@media (max-width: 992px) {
+    .boletim-sheet-hero {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sheet-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .sheet-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sheet-title {
+        font-size: 1.9rem;
+    }
+}
+</style>

@@ -1,0 +1,53 @@
+<div class="card shadow border-0 rounded-4">
+    <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center py-3">
+        <h4 class="mb-0 fw-bold"><i class="fas fa-stopwatch"></i> Prova: {{exam.title}}</h4>
+        <div id="chrono" class="fw-bold fs-4 bg-white text-danger px-3 py-1 rounded-pill shadow-sm">
+            --:--
+        </div>
+    </div>
+    <div class="card-body p-4 bg-light">
+        <form id="exam-form">
+            <input type="hidden" name="submissionId" value="{{submissionId}}">
+            <div id="questions-container">
+            {{#each questions}}
+                <div class="card mb-4 border-0 shadow-sm question-card">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold text-dark border-bottom pb-3 mb-4">{{this.question_text}}</h5>
+                        <div class="form-check custom-radio mb-3">
+                            <input class="form-check-input" type="radio" name="q_{{this.id}}" id="optA_{{this.id}}" value="A" required>
+                            <label class="form-check-label w-100" for="optA_{{this.id}}">
+                                <strong>A.</strong> {{this.option_a}}
+                            </label>
+                        </div>
+                        <div class="form-check custom-radio mb-3">
+                            <input class="form-check-input" type="radio" name="q_{{this.id}}" id="optB_{{this.id}}" value="B" required>
+                            <label class="form-check-label w-100" for="optB_{{this.id}}">
+                                <strong>B.</strong> {{this.option_b}}
+                            </label>
+                        </div>
+                        <div class="form-check custom-radio mb-3">
+                            <input class="form-check-input" type="radio" name="q_{{this.id}}" id="optC_{{this.id}}" value="C" required>
+                            <label class="form-check-label w-100" for="optC_{{this.id}}">
+                                <strong>C.</strong> {{this.option_c}}
+                            </label>
+                        </div>
+                        <div class="form-check custom-radio mb-3">
+                            <input class="form-check-input" type="radio" name="q_{{this.id}}" id="optD_{{this.id}}" value="D" required>
+                            <label class="form-check-label w-100" for="optD_{{this.id}}">
+                                <strong>D.</strong> {{this.option_d}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            {{/each}}
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg px-5 rounded-pill fw-bold shadow">Finalizar e Enviar Prova <i class="fas fa-check-circle ms-2"></i></button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const examId = {{exam.id}};
+    const remainingTimeSeconds = {{remainingTimeSeconds}};
+</script>

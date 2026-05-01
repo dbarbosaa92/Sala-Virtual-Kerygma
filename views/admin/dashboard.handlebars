@@ -1,0 +1,489 @@
+{{#if success_msg}}
+<div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm mb-4" role="alert">
+    <i class="fas fa-check-circle"></i> {{success_msg}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{{/if}}
+
+{{#if error_msg}}
+<div class="alert alert-danger alert-dismissible fade show rounded-4 shadow-sm mb-4" role="alert">
+    <i class="fas fa-exclamation-triangle"></i> {{error_msg}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{{/if}}
+
+<div class="row g-4">
+    <!-- Sidebar Administrativa -->
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 sticky-top" style="top: 2rem;">
+            <div class="card-body p-0 overflow-hidden">
+                <div class="p-4 bg-dark text-white text-center">
+                    <i class="fas fa-user-shield fa-3x mb-3"></i>
+                    <h5 class="mb-0">Painel Admin</h5>
+                    <small class="text-muted">Gestão do Sistema</small>
+                </div>
+                <div class="list-group list-group-flush admin-nav">
+                    <a href="#cursos" class="list-group-item list-group-item-action py-3 px-4 active" data-bs-toggle="pill" data-bs-target="#tab-cursos">
+                        <i class="fas fa-book me-2"></i> Cursos
+                    </a>
+                    <a href="#usuarios" class="list-group-item list-group-item-action py-3 px-4" data-bs-toggle="pill" data-bs-target="#tab-usuarios">
+                        <i class="fas fa-users me-2"></i> Usuários
+                    </a>
+                    <a href="#provas" class="list-group-item list-group-item-action py-3 px-4" data-bs-toggle="pill" data-bs-target="#tab-provas">
+                        <i class="fas fa-file-alt me-2"></i> Provas
+                    </a>
+                    <a href="#boletins" class="list-group-item list-group-item-action py-3 px-4" data-bs-toggle="pill" data-bs-target="#tab-boletins">
+                        <i class="fas fa-clipboard-check me-2"></i> Boletins
+                    </a>
+                    <a href="#avisos" class="list-group-item list-group-item-action py-3 px-4" data-bs-toggle="pill" data-bs-target="#tab-avisos">
+                        <i class="fas fa-bullhorn me-2"></i> Avisos
+                    </a>
+                    <div class="p-3">
+                        <a href="/dashboard" class="btn btn-outline-secondary w-100 rounded-pill btn-sm">
+                            <i class="fas fa-arrow-left me-2"></i> Voltar ao App
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo Dinâmico (Tabs) -->
+    <div class="col-md-9">
+        <div class="tab-content" id="adminTabContent">
+            
+            <!-- ABA CURSOS -->
+            <div class="tab-pane fade show active" id="tab-cursos">
+                <!-- Seção: Criar Curso -->
+                <div class="card shadow-sm border-0 rounded-4 mb-4">
+                    <div class="card-header bg-primary text-white fw-bold py-3">
+                        <i class="fas fa-plus-circle me-2"></i> Novo Curso
+                    </div>
+                    <div class="card-body p-4 bg-light">
+                        <form action="/admin/courses" method="POST" class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Título</label>
+                                <input type="text" name="title" class="form-control" placeholder="Ex: Teologia Básica" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Descrição</label>
+                                <input type="text" name="description" class="form-control" placeholder="Breve resumo...">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">URL da Imagem</label>
+                                <input type="text" name="imageUrl" class="form-control" placeholder="https://...">
+                            </div>
+                            <div class="col-12 mt-3">
+                                <button type="submit" class="btn btn-primary rounded-pill px-4">
+                                    <i class="fas fa-save me-2"></i> Cadastrar Curso
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Seção: Listar/Editar Cursos -->
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-header bg-white text-dark fw-bold py-3 border-bottom">
+                        <i class="fas fa-list me-2 text-primary"></i> Cursos Registrados
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Curso</th>
+                                        <th>Status</th>
+                                        <th class="text-end pe-4">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{#each courses}}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="d-flex align-items-center">
+                                                <img src="{{#if this.imageUrl}}{{this.imageUrl}}{{else}}https://via.placeholder.com/40{{/if}}" 
+                                                     class="rounded me-3" style="width: 40px; height: 40px; object-fit: cover;">
+                                                <div>
+                                                    <div class="fw-bold">{{this.title}}</div>
+                                                    <small class="text-muted">{{this.description}}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge bg-success rounded-pill">Ativo</span></td>
+                                        <td class="text-end pe-4">
+                                            <a href="/admin/courses/{{this.id}}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                                <i class="fas fa-edit me-1"></i> Gerenciar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {{else}}
+                                    <tr>
+                                        <td colspan="3" class="text-center py-5 text-muted">
+                                            Nenhum curso cadastrado ainda.
+                                        </td>
+                                    </tr>
+                                    {{/each}}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA USUÁRIOS -->
+            <div class="tab-pane fade" id="tab-usuarios">
+                <div class="card shadow-sm border-0 rounded-4 mb-4">
+                    <div class="card-header bg-success text-white fw-bold py-3">
+                        <i class="fas fa-user-plus me-2"></i> Registrar Novo Usuário
+                    </div>
+                    <div class="card-body p-4 bg-light">
+                        <form action="/admin/users" method="POST" class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Nome Completo</label>
+                                <input type="text" name="name" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">CPF (Somente números)</label>
+                                <input type="text" name="cpf" class="form-control" pattern="[0-9]*" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">E-mail</label>
+                                <input type="email" name="email" class="form-control" required>
+                            </div>
+                            <div class="col-md-4 mt-3">
+                                <label class="form-label fw-bold small">Senha Inicial</label>
+                                <input type="password" name="password" class="form-control" required>
+                            </div>
+                            <div class="col-md-8 mt-3 d-flex align-items-end">
+                                <div class="p-2 border rounded bg-white w-100 d-flex gap-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="role" id="roleS" value="student" checked>
+                                        <label class="form-check-label" for="roleS">Aluno</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="role" id="roleT" value="teacher">
+                                        <label class="form-check-label" for="roleT">Professor</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-success rounded-pill px-4">
+                                    <i class="fas fa-save me-2"></i> Criar Usuário
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-header bg-white text-dark fw-bold py-3 border-bottom">
+                        <i class="fas fa-users me-2 text-success"></i> Usuários Cadastrados
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Nome</th>
+                                        <th>CPF</th>
+                                        <th>Cargo</th>
+                                        <th class="text-end pe-4">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{#each users}}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="fw-bold">{{this.name}}</div>
+                                            <small class="text-muted">{{this.email}}</small>
+                                        </td>
+                                        <td>{{this.cpf}}</td>
+                                        <td>
+                                            <span class="badge {{#if (eq this.role 'teacher')}}bg-danger{{else}}bg-info{{/if}} rounded-pill">
+                                                {{#if (eq this.role 'teacher')}}Professor{{else}}Aluno{{/if}}
+                                            </span>
+                                        </td>
+                                        <td class="text-end pe-4">
+                                            <a href="/admin/users/{{this.id}}" class="btn btn-sm btn-outline-primary rounded-pill"><i class="fas fa-edit"></i></a>
+                                            <form action="/admin/users/{{this.id}}/delete" method="POST" class="d-inline" onsubmit="return confirm('Excluir este usuário?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill"><i class="fas fa-trash"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {{/each}}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA PROVAS -->
+            <div class="tab-pane fade" id="tab-provas">
+
+                <!-- Criar Nova Prova -->
+                <div class="card shadow-sm border-0 rounded-4 mb-4">
+                    <div class="card-header bg-danger text-white fw-bold py-3">
+                        <i class="fas fa-plus-circle me-2"></i> Nova Prova
+                    </div>
+                    <div class="card-body p-4 bg-light">
+                        <form action="/admin/exams" method="POST" class="row g-3">
+                            <div class="col-md-5">
+                                <label class="form-label fw-bold small">Título da Prova</label>
+                                <input type="text" name="title" class="form-control" placeholder="Ex: Prova Final - Módulo 1" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold small">Curso / Matéria</label>
+                                <select name="course_id" class="form-select" required>
+                                    <option value="" disabled selected>Selecione...</option>
+                                    {{#each courses}}
+                                    <option value="{{this.id}}">{{this.title}}</option>
+                                    {{/each}}
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label fw-bold small">Duração (min)</label>
+                                <input type="number" name="durationMinutes" class="form-control" value="60" min="1" required>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label fw-bold small">Nota Mínima (%)</label>
+                                <input type="number" name="passingScore" class="form-control" value="60" min="0" max="100" step="0.1">
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-danger rounded-pill px-4">
+                                    <i class="fas fa-save me-2"></i> Criar Prova
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lista de Provas -->
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-header bg-white text-dark fw-bold py-3 border-bottom">
+                        <i class="fas fa-list me-2 text-danger"></i> Provas Cadastradas
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Prova</th>
+                                        <th>Matéria</th>
+                                        <th class="text-center">Questões</th>
+                                        <th class="text-center">Duração</th>
+                                        <th class="text-end pe-4">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{#each exams}}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="fw-bold">{{this.title}}</div>
+                                            <small class="text-muted">Nota mín: {{this.passingScore}}%</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-primary rounded-pill">{{this.courseTitle}}</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge bg-secondary rounded-pill">{{this.questionCount}} quest.</span>
+                                        </td>
+                                        <td class="text-center">{{this.durationMinutes}} min</td>
+                                        <td class="text-end pe-4">
+                                            <a href="/admin/exams/{{this.id}}/edit" class="btn btn-sm btn-outline-primary rounded-pill me-1">
+                                                <i class="fas fa-edit me-1"></i> Questões
+                                            </a>
+                                            <form action="/admin/exams/{{this.id}}/delete" method="POST" class="d-inline"
+                                                onsubmit="return confirm('Excluir esta prova? Todas as notas dos alunos serão perdidas.')">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {{else}}
+                                    <tr>
+                                        <td colspan="5" class="text-center py-5 text-muted">
+                                            Nenhuma prova cadastrada ainda.
+                                        </td>
+                                    </tr>
+                                    {{/each}}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA BOLETINS -->
+            <div class="tab-pane fade" id="tab-boletins">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-header bg-white fw-bold py-3 border-bottom">
+                        <i class="fas fa-clipboard-check me-2 text-success"></i> Boletins dos Alunos
+                        <small class="text-muted fw-normal ms-2">Clique em um aluno para ver e editar suas notas</small>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Aluno</th>
+                                        <th>CPF</th>
+                                        <th>E-mail</th>
+                                        <th class="text-end pe-4">Boletim</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{#each students}}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="mini-avatar">{{this.name.[0]}}</div>
+                                                <div class="fw-bold">{{this.name}}</div>
+                                            </div>
+                                        </td>
+                                        <td class="text-muted">{{this.cpf}}</td>
+                                        <td class="text-muted small">{{this.email}}</td>
+                                        <td class="text-end pe-4">
+                                            <a href="/admin/students/{{this.id}}/boletim"
+                                                class="btn btn-sm btn-outline-success rounded-pill px-3">
+                                                <i class="fas fa-clipboard-check me-1"></i> Ver Boletim
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {{else}}
+                                    <tr>
+                                        <td colspan="4" class="text-center py-5 text-muted">
+                                            Nenhum aluno cadastrado ainda.
+                                        </td>
+                                    </tr>
+                                    {{/each}}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA AVISOS -->
+            <div class="tab-pane fade" id="tab-avisos">
+                <div class="card shadow-sm border-0 rounded-4 mb-4">
+                    <div class="card-header bg-warning text-dark fw-bold py-3">
+                        <i class="fas fa-bullhorn me-2"></i> Publicar Novo Aviso
+                    </div>
+                    <div class="card-body p-4 bg-light">
+                        <form action="/admin/notices" method="POST" class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold small">Título do Aviso</label>
+                                <input type="text" name="title" class="form-control" placeholder="Ex: Manutenção do sistema" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Categoria</label>
+                                <select name="category" class="form-select">
+                                    <option value="Geral">Geral</option>
+                                    <option value="Eventos">Eventos</option>
+                                    <option value="Acadêmico">Acadêmico</option>
+                                    <option value="Urgente">Urgente</option>
+                                </select>
+                            </div>
+                            <div class="col-md-9">
+                                <label class="form-label fw-bold small">Conteúdo</label>
+                                <textarea name="content" class="form-control" rows="4" placeholder="Escreva o comunicado aqui..." required></textarea>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold small">URL da Imagem (Opcional)</label>
+                                <input type="text" name="imageUrl" class="form-control" placeholder="https://...">
+                                <small class="text-muted small mt-1 d-block">Aparecerá junto ao aviso.</small>
+                            </div>
+                            <div class="col-12 mt-4 text-end">
+                                <button type="submit" class="btn btn-warning rounded-pill px-5 shadow-sm fw-bold">
+                                    <i class="fas fa-paper-plane me-2"></i> Publicar Aviso
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-header bg-white text-dark fw-bold py-3 border-bottom">
+                        <i class="fas fa-list me-2 text-warning"></i> Avisos Ativos
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Aviso</th>
+                                        <th>Autor</th>
+                                        <th class="text-end pe-4">Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{#each notices}}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="d-flex align-items-center">
+                                                {{#if this.imageUrl}}
+                                                <img src="{{this.imageUrl}}" class="rounded me-3" style="width: 40px; height: 40px; object-fit: cover;">
+                                                {{/if}}
+                                                <div>
+                                                    <div class="fw-bold">{{this.title}}</div>
+                                                    <small class="text-muted">{{this.category}}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{this.author.name}}</td>
+                                        <td class="text-end pe-4">
+                                            <form action="/admin/notices/{{this.id}}/delete" method="POST" onsubmit="return confirm('Excluir este aviso?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill"><i class="fas fa-trash"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {{else}}
+                                    <tr>
+                                        <td colspan="3" class="text-center py-5 text-muted">Nenhum aviso publicado.</td>
+                                    </tr>
+                                    {{/each}}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .admin-nav .list-group-item {
+        border: none;
+        transition: all 0.2s;
+        color: #4b5563 !important;
+        font-weight: 600;
+        background-color: transparent;
+    }
+    .admin-nav .list-group-item:hover {
+        background-color: #f3f4f6 !important;
+        color: #4F46E5 !important;
+        padding-left: 1.75rem !important;
+    }
+    .admin-nav .list-group-item.active {
+        background-color: #4F46E5 !important;
+        color: #FFFFFF !important;
+        border-left: 4px solid #F59E0B !important;
+        padding-left: 1.75rem !important;
+    }
+    .sticky-top {
+        z-index: 100;
+    }
+    .mini-avatar {
+        width: 32px; height: 32px;
+        background: linear-gradient(135deg, #1a73e8, #0d47a1);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 0.85rem; color: #fff;
+        flex-shrink: 0;
+    }
+</style>

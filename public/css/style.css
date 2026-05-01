@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --primary-color: #4F46E5;
+    --secondary-color: #7C3AED;
+    --accent-color: #F59E0B;
+    --dark-bg: #111827;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color: #374151;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #f3f4f6;
+    color: var(--text-color);
+}
+
+.bg-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.glass-navbar {
+    background: rgba(30, 58, 138, 0.9) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.class-card {
+    transition: all 0.3s ease;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.class-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+}
+
+.list-group-item {
+    transition: background-color 0.2s, color 0.2s;
+    /* margin-top: 20px; */
+}
+
+.list-group-item:hover {
+    background-color: #e0e7ff;
+    color: var(--primary-color);
+}
+
+.list-group-item.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-color: transparent;
+}
+
+.question-card {
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.custom-radio {
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 15px 15px 15px 40px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.custom-radio:hover {
+    background: #e0e7ff;
+}
+
+.custom-radio input[type="radio"]:checked+label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.logo-navbar {
+    height: 40px;
+    width: auto;
+    margin-right: 10px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+/* Notificação de Avisos */
+.notification-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #ef4444; /* Vermelho vivo */
+    border-radius: 50%;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    border: 1.5px solid white;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}

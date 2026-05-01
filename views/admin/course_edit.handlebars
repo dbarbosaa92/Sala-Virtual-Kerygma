@@ -1,0 +1,122 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-white p-3 rounded-pill shadow-sm mb-4">
+        <li class="breadcrumb-item"><a href="/admin">Painel Admin</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Gerenciar Curso</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm border-0 mb-4 rounded-4">
+            <div class="card-header bg-primary text-white fw-bold py-3"><i class="fas fa-pen"></i> Editar Info do Curso</div>
+            <div class="card-body p-4">
+                <form action="/admin/courses/{{course.id}}/update" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Título do Curso</label>
+                        <input type="text" name="title" class="form-control" value="{{course.title}}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Descrição</label>
+                        <textarea name="description" class="form-control" rows="3">{{course.description}}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">URL da Imagem do Curso</label>
+                        <input type="text" name="imageUrl" class="form-control" value="{{course.imageUrl}}" placeholder="https://exemplo.com/imagem.jpg">
+                    </div>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">Salvar Alterações</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-secondary text-white fw-bold py-3"><i class="fas fa-video"></i> Gerenciar Aulas</div>
+            <div class="card-body p-4">
+                <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">Nova Aula</h5>
+                <form action="/admin/courses/{{course.id}}/lessons" method="POST" class="row g-3 mb-5 bg-light p-3 rounded">
+                    <div class="col-md-4">
+                        <label class="form-label">Título</label>
+                        <input type="text" name="title" class="form-control" placeholder="Ex: Aula 01 - Introdução" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Tipo</label>
+                        <select name="contentType" class="form-select">
+                            <option value="video">Vídeo MP4 Direto</option>
+                            <option value="iframe">Iframe (YouTube/Twitch/Vimeo)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label">URL da Mídia</label>
+                        <div class="input-group">
+                            <input type="url" name="mediaUrl" class="form-control" placeholder="https://..." required>
+                            <button class="btn btn-success" type="submit"><i class="fas fa-plus"></i> Add</button>
+                        </div>
+                    </div>
+                </form>
+
+                <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">Aulas Existentes</h5>
+                <ul class="list-group">
+                    {{#each lessons}}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="fas {{#if (eq this.contentType 'video')}}fa-play-circle{{else}}fa-window-maximize{{/if}} text-primary me-2"></i> <strong>{{this.title}}</strong> - <small class="text-muted">{{this.mediaUrl}}</small></span>
+                        <form action="/admin/courses/{{../course.id}}/lessons/{{this.id}}/delete" method="POST" onsubmit="return confirm('Tem certeza?');">
+                            <button type="submit" class="btn btn-sm btn-danger rounded-pill"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </li>
+                    {{else}}
+                    <div class="text-muted">Nenhuma aula gravada para este curso ainda.</div>
+                    {{/each}}
+                </ul>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-4 mt-4">
+            <div class="card-header bg-warning text-dark fw-bold py-3"><i class="fas fa-folder-open"></i> Materiais da Matéria</div>
+            <div class="card-body p-4">
+                <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">Enviar arquivos</h5>
+                <form action="/admin/courses/{{course.id}}/attachments" method="POST" enctype="multipart/form-data" class="row g-3 mb-5 bg-light p-3 rounded">
+                    <div class="col-md-4">
+                        <label class="form-label">Matéria / Aula</label>
+                        <select name="lessonId" class="form-select" required>
+                            <option value="">Selecione</option>
+                            {{#each lessons}}
+                            <option value="{{this.id}}">{{this.title}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Título base</label>
+                        <input type="text" name="title" class="form-control" placeholder="Opcional">
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label">Arquivos</label>
+                        <input type="file" name="attachments" class="form-control" multiple required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip,.rar,.7z,.odt,.ods,.odp">
+                        <div class="form-text">Suporta PDF, Word, PowerPoint, Excel, TXT, ZIP e formatos semelhantes. Maximo de 25 MB por arquivo.</div>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-warning rounded-pill px-4 fw-bold" type="submit">
+                            <i class="fas fa-upload me-1"></i> Enviar arquivos
+                        </button>
+                    </div>
+                </form>
+
+                <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">Arquivos enviados</h5>
+                <ul class="list-group">
+                    {{#each attachments}}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="fas fa-file-alt text-warning me-2"></i>
+                            <strong>{{this.title}}</strong>
+                            <small class="text-muted d-block">Matéria: {{this.lesson.title}} | Arquivo: {{this.originalName}}</small>
+                        </span>
+                        <form action="/admin/courses/{{../course.id}}/attachments/{{this.id}}/delete" method="POST" onsubmit="return confirm('Tem certeza?');">
+                            <button type="submit" class="btn btn-sm btn-danger rounded-pill"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </li>
+                    {{else}}
+                    <div class="text-muted">Nenhum material enviado para este curso ainda.</div>
+                    {{/each}}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
