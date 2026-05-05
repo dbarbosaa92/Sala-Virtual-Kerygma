@@ -145,26 +145,26 @@
 <style>
 /* ===== STUDENT BOLETIM ADMIN PAGE ===== */
 .sb-student-header {
-    background: linear-gradient(135deg, #1e293b, #0f172a);
+    background: linear-gradient(135deg, var(--navy), var(--navy-hover));
     border-radius: 20px;
     padding: 28px 32px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 8px 24px rgba(26, 43, 92, 0.16);
 }
 .sb-avatar {
     width: 72px; height: 72px;
-    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    background: linear-gradient(135deg, var(--gold), var(--gold-hover));
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 2rem; font-weight: 800; color: #fff;
+    font-size: 2rem; font-weight: 600; color: var(--navy);
     flex-shrink: 0;
-    box-shadow: 0 4px 14px rgba(26,115,232,0.4);
+    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
 }
-.sb-student-name { font-size: 1.7rem; font-weight: 800; color: #fff; }
+.sb-student-name { font-size: 1.7rem; font-weight: 500; color: #fff; }
 .sb-student-info { color: #94a3b8; font-size: 0.88rem; }
 .admin-badge {
     display: inline-block;
-    background: rgba(26,115,232,0.25);
-    color: #60a5fa;
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold);
     border-radius: 20px;
     padding: 3px 12px;
     font-size: 0.75rem;
@@ -180,7 +180,7 @@
     border: 1px solid rgba(0,0,0,0.06);
 }
 .sb-course-header {
-    background: linear-gradient(135deg, #374151, #1f2937);
+    background: linear-gradient(135deg, var(--navy), var(--navy-hover));
     padding: 18px 24px;
 }
 .sb-course-icon {
@@ -188,30 +188,30 @@
     background: rgba(255,255,255,0.15);
     border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 1rem;
+    color: var(--gold); font-size: 1rem;
 }
-.sb-course-title { font-size: 1.05rem; font-weight: 700; color: #fff; }
+.sb-course-title { font-size: 1.05rem; font-weight: 500; color: #fff; }
 .sb-course-body { background: #fff; }
 
 /* Table */
 .sb-table { width: 100%; border-collapse: collapse; }
-.sb-table thead tr { background: #f8faff; border-bottom: 2px solid #e8eef8; }
+.sb-table thead tr { background: rgba(26, 43, 92, 0.04); border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
 .sb-table thead th {
     padding: 13px 18px; font-size: 0.75rem;
     font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.6px; color: #4a5568;
+    letter-spacing: 0.6px; color: var(--navy);
 }
-.sb-row { border-bottom: 1px solid #f0f4fb; transition: background 0.2s; }
+.sb-row { border-bottom: 1px solid rgba(0, 0, 0, 0.05); transition: background 0.2s; }
 .sb-row:last-child { border-bottom: none; }
-.sb-row:hover { background: #f7f9ff; }
+.sb-row:hover { background: rgba(26, 43, 92, 0.03); }
 .sb-table td { padding: 14px 18px; vertical-align: middle; }
-.exam-name-txt { font-weight: 600; color: #1a1a2e; }
+.exam-name-txt { font-weight: 600; color: var(--navy); }
 .min-badge {
-    background: #e8eef8; color: #1a73e8;
+    background: var(--navy); color: var(--gold);
     border-radius: 20px; padding: 3px 10px;
-    font-size: 0.8rem; font-weight: 700;
+    font-size: 0.8rem; font-weight: 600;
 }
-.current-score { font-weight: 800; font-size: 1rem; color: #1a1a2e; }
+.current-score { font-weight: 600; font-size: 1rem; color: var(--navy); }
 
 /* Status Pills */
 .sp-pill {
@@ -219,10 +219,10 @@
     padding: 4px 12px; border-radius: 20px;
     font-size: 0.78rem; font-weight: 600;
 }
-.sp-notdone  { background: #f3f4f6; color: #6b7280; }
-.sp-progress { background: #fef3c7; color: #92400e; }
-.sp-approved { background: #d1fae5; color: #065f46; }
-.sp-failed   { background: #fee2e2; color: #991b1b; }
+.sp-notdone,
+.sp-progress,
+.sp-failed { background: var(--navy); color: var(--gold); }
+.sp-approved { background: rgba(46, 125, 82, 0.12); color: var(--success); }
 
 /* Grade Input */
 .grade-input-wrap {
@@ -236,24 +236,24 @@
     padding-right: 24px !important;
     transition: border-color 0.2s;
 }
-.grade-input:focus { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,0.15); }
+.grade-input:focus { border-color: rgba(26, 43, 92, 0.4); box-shadow: 0 0 0 3px rgba(26, 43, 92, 0.12); }
 .grade-pct {
     position: absolute; right: 8px;
-    color: #9ca3af; font-size: 0.8rem; font-weight: 700;
+    color: #9ca3af; font-size: 0.8rem; font-weight: 600;
 }
 .btn-save-grade {
     width: 36px; height: 36px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #1a73e8, #0d47a1);
-    color: #fff; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--navy), var(--navy-hover));
+    color: var(--gold); border: none; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     font-size: 0.9rem;
     transition: all 0.2s;
-    box-shadow: 0 2px 8px rgba(26,115,232,0.3);
+    box-shadow: 0 2px 8px rgba(26, 43, 92, 0.2);
 }
 .btn-save-grade:hover {
-    background: linear-gradient(135deg, #0d47a1, #083693);
+    background: linear-gradient(135deg, var(--navy-hover), var(--navy));
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(26,115,232,0.4);
+    box-shadow: 0 4px 12px rgba(26, 43, 92, 0.24);
 }
 </style>

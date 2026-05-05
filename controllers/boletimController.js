@@ -83,7 +83,7 @@ module.exports = {
                 let actionClass = '';
 
                 if (!examDetails.length) {
-                    status = 'Sem avaliacao';
+                    status = 'Sem avaliação';
                     statusClass = 'status-no-exam';
                 } else if (inProgressExam) {
                     status = 'Em andamento';
@@ -115,13 +115,13 @@ module.exports = {
                     id: coursePlain.id,
                     title: coursePlain.title,
                     assessmentLabel: examDetails.length === 0
-                        ? 'Sem avaliacao cadastrada'
+                        ? 'Sem avaliação cadastrada'
                         : examDetails.length === 1
                             ? examDetails[0].title
-                            : `${examDetails.length} avaliacoes cadastradas`,
+                            : `${examDetails.length} avaliações cadastradas`,
                     progressLabel: examDetails.length === 0
                         ? 'Aguardando configuracao da materia'
-                        : `${completedExams.length} de ${examDetails.length} avaliacoes concluidas`,
+                        : `${completedExams.length} de ${examDetails.length} avaliações concluidas`,
                     minimumScore: formatPassingScore(examDetails),
                     score,
                     status,
@@ -136,7 +136,7 @@ module.exports = {
                 totalSubjects: boletimRows.length,
                 approvedSubjects: boletimRows.filter((row) => row.status === 'Aprovado').length,
                 inProgressSubjects: boletimRows.filter((row) => row.status === 'Em andamento').length,
-                pendingSubjects: boletimRows.filter((row) => row.status === 'Nao iniciada').length
+                pendingSubjects: boletimRows.filter((row) => row.status === 'Não iniciada').length
             };
 
             res.render('boletim', {

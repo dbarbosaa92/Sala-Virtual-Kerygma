@@ -2,8 +2,8 @@
     <section class="boletim-sheet-hero">
         <div>
             <span class="sheet-eyebrow">Boletim do aluno</span>
-            <h1 class="sheet-title">Planilha academica</h1>
-            <p class="sheet-subtitle">Todas as materias do curso em uma unica visao para acompanhar notas e situacao de {{name}}.</p>
+            <h1 class="sheet-title">Planilha acadêmica</h1>
+            <p class="sheet-subtitle">Todas as matérias do curso em uma única visão para acompanhar notas e situação de {{name}}.</p>
         </div>
         <a href="/dashboard" class="sheet-back-link">
             <i class="fas fa-arrow-left"></i> Voltar ao painel
@@ -13,7 +13,7 @@
     {{#if boletimRows.length}}
     <section class="sheet-summary-grid">
         <article class="summary-card">
-            <span class="summary-label">Materias</span>
+            <span class="summary-label">Matérias</span>
             <strong class="summary-value">{{summary.totalSubjects}}</strong>
         </article>
         <article class="summary-card">
@@ -25,7 +25,7 @@
             <strong class="summary-value">{{summary.inProgressSubjects}}</strong>
         </article>
         <article class="summary-card">
-            <span class="summary-label">Nao iniciadas</span>
+            <span class="summary-label">Não iniciadas</span>
             <strong class="summary-value">{{summary.pendingSubjects}}</strong>
         </article>
     </section>
@@ -34,7 +34,7 @@
         <div class="sheet-table-header">
             <div>
                 <h2>Boletim geral</h2>
-                <p>As materias ficam fixas na tabela e a nota do aluno muda conforme as avaliacoes sao realizadas.</p>
+                <p>As matérias ficam fixas na tabela e a nota do aluno muda conforme as avaliações são realizadas.</p>
             </div>
         </div>
 
@@ -83,8 +83,8 @@
         <div class="empty-icon">
             <i class="fas fa-table"></i>
         </div>
-        <h3>Nenhuma materia disponivel</h3>
-        <p>Quando o curso tiver materias cadastradas, elas aparecerao aqui em formato de planilha.</p>
+        <h3>Nenhuma matéria disponível</h3>
+        <p>Quando o curso tiver matérias cadastradas, elas aparecerão aqui em formato de planilha.</p>
         <a href="/dashboard" class="sheet-back-link">
             <i class="fas fa-arrow-left"></i> Voltar ao painel
         </a>
@@ -96,7 +96,7 @@
 .boletim-sheet-page {
     max-width: 1280px;
     margin: 0 auto;
-    color: #122033;
+    color: var(--text-color);
 }
 
 .boletim-sheet-hero {
@@ -113,21 +113,20 @@
     text-transform: uppercase;
     letter-spacing: 0.12em;
     font-size: 0.78rem;
-    font-weight: 700;
-    color: #2a5298;
+    font-weight: 600;
+    color: var(--gold);
 }
 
 .sheet-title {
     margin: 0;
     font-size: 2.3rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    font-weight: 500;
 }
 
 .sheet-subtitle {
     max-width: 760px;
     margin: 12px 0 0;
-    color: #607086;
+    color: var(--text-soft);
     font-size: 1rem;
 }
 
@@ -136,13 +135,18 @@
     align-items: center;
     gap: 8px;
     padding: 12px 18px;
-    border-radius: 999px;
+    border-radius: 10px;
     background: #ffffff;
-    border: 1px solid #d8e2ef;
-    color: #20446f;
+    border: 0.5px solid var(--line);
+    color: var(--navy);
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 500;
     white-space: nowrap;
+}
+
+.sheet-back-link:hover {
+    background: var(--navy);
+    color: var(--gold);
 }
 
 .sheet-summary-grid {
@@ -153,53 +157,48 @@
 }
 
 .summary-card {
-    background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-    border: 1px solid #dbe7f3;
-    border-radius: 20px;
+    background: #ffffff;
     padding: 18px 20px;
-    box-shadow: 0 12px 30px rgba(31, 73, 125, 0.08);
 }
 
 .summary-label {
     display: block;
-    color: #68809c;
+    color: var(--text-soft);
     font-size: 0.82rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 10px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .summary-value {
     display: block;
     font-size: 2rem;
-    font-weight: 800;
-    color: #16365f;
+    font-weight: 600;
+    color: var(--navy);
 }
 
 .sheet-table-card {
     background: #ffffff;
-    border: 1px solid #dbe7f3;
-    border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 18px 40px rgba(31, 73, 125, 0.10);
 }
 
 .sheet-table-header {
     padding: 24px 28px 18px;
-    border-bottom: 1px solid #e8eef5;
-    background: linear-gradient(180deg, #f7fbff 0%, #eef5fb 100%);
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
+    background: rgba(26, 43, 92, 0.03);
 }
 
 .sheet-table-header h2 {
     margin: 0 0 8px;
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 500;
+    color: var(--navy);
 }
 
 .sheet-table-header p {
     margin: 0;
-    color: #607086;
+    color: var(--text-soft);
 }
 
 .sheet-table {
@@ -210,44 +209,44 @@
 
 .sheet-table thead th {
     padding: 16px 18px;
-    background: #eff5fb;
-    color: #4c6178;
+    background: rgba(26, 43, 92, 0.04);
+    color: var(--navy);
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    font-weight: 800;
-    border-bottom: 1px solid #dbe7f3;
+    font-weight: 600;
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
 }
 
 .sheet-table tbody td {
     padding: 18px;
-    border-bottom: 1px solid #ebf1f7;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     vertical-align: middle;
     background: #ffffff;
 }
 
 .sheet-table tbody tr:nth-child(even) td {
-    background: #fbfdff;
+    background: rgba(245, 244, 240, 0.55);
 }
 
 .sheet-table tbody tr:hover td {
-    background: #f3f8ff;
+    background: rgba(26, 43, 92, 0.04);
 }
 
 .subject-main {
-    font-weight: 800;
-    color: #16365f;
+    font-weight: 600;
+    color: var(--navy);
 }
 
 .subject-subline {
     margin-top: 6px;
     font-size: 0.88rem;
-    color: #6d8198;
+    color: var(--text-soft);
 }
 
 .sheet-score {
-    font-weight: 800;
-    color: #16365f;
+    font-weight: 600;
+    color: var(--navy);
 }
 
 .sheet-status {
@@ -258,30 +257,30 @@
     padding: 9px 14px;
     border-radius: 999px;
     font-size: 0.82rem;
-    font-weight: 800;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
 
 .status-approved {
-    background: #ddf7e8;
-    color: #177245;
+    background: rgba(46, 125, 82, 0.12);
+    color: var(--success);
 }
 
 .status-failed {
-    background: #ffe2e0;
-    color: #b3362d;
+    background: rgba(220, 38, 38, 0.14);
+    color: #B42318;
 }
 
-.status-in-progress {
-    background: #fff1cd;
-    color: #a26a00;
-}
-
-.status-not-started,
 .status-no-exam {
-    background: #edf2f7;
-    color: #617284;
+    background: rgba(59, 130, 246, 0.14);
+    color: #1D4ED8;
+}
+
+.status-in-progress,
+.status-not-started {
+    background: rgba(26, 43, 92, 0.08);
+    color: var(--navy);
 }
 
 .sheet-action {
@@ -290,35 +289,45 @@
     justify-content: center;
     min-width: 132px;
     padding: 10px 14px;
-    border-radius: 12px;
+    border-radius: 10px;
     text-decoration: none;
-    font-weight: 800;
+    font-weight: 500;
     font-size: 0.88rem;
 }
 
 .action-primary {
-    background: #214f86;
-    color: #ffffff;
+    background: var(--navy);
+    color: var(--gold);
+}
+
+.action-primary:hover {
+    background: var(--navy-hover);
+    color: var(--gold);
 }
 
 .action-warning {
-    background: #d98b00;
-    color: #ffffff;
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.action-warning:hover {
+    background: var(--gold-hover);
+    color: var(--navy);
 }
 
 .sheet-action-disabled {
-    color: #8b9aae;
+    color: var(--text-soft);
     font-size: 0.88rem;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .boletim-empty-state {
     padding: 70px 24px;
     text-align: center;
     background: #ffffff;
-    border: 1px solid #dbe7f3;
-    border-radius: 24px;
-    box-shadow: 0 18px 40px rgba(31, 73, 125, 0.10);
+    border: 0.5px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
 }
 
 .empty-icon {
@@ -326,11 +335,11 @@
     height: 86px;
     margin: 0 auto 20px;
     border-radius: 24px;
-    background: #eef5fb;
+    background: rgba(26, 43, 92, 0.06);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #214f86;
+    color: var(--gold);
     font-size: 2rem;
 }
 

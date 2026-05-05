@@ -1,8 +1,7 @@
 <div class="row">
-    <!-- Grade curricular (Lateral esquerda) -->
     <div class="col-md-3">
         <div class="list-group shadow-sm rounded-3 overflow-hidden mb-4">
-            <div class="list-group-item bg-dark text-white fw-bold">Conteúdos</div>
+            <div class="list-group-item bg-primary text-white fw-semibold">Conteúdos</div>
             {{#each lessons}}
             <a href="/courses/{{../course.id}}?lesson_id={{this.id}}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {{#if (eq this.id ../activeLesson.id)}}active{{/if}}">
                 <span><i class="fas {{#if (eq this.content_type 'video')}}fa-play-circle{{else}}fa-window-maximize{{/if}}"></i> {{this.title}}</span>
@@ -14,7 +13,7 @@
         </div>
 
         <div class="list-group shadow-sm rounded-3 overflow-hidden mb-4">
-            <div class="list-group-item bg-warning text-dark fw-bold"><i class="fas fa-edit"></i>Arquivos</div>
+            <div class="list-group-item bg-warning text-dark fw-semibold"><i class="fas fa-folder-open me-2"></i>Arquivos</div>
             {{#each archives}}
             <a href="/courses/{{../course.id}}/attachments/{{this.id}}/download" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                 <span class="me-2"><i class="fas {{this.icon}} me-2 text-warning"></i>{{this.title}}</span>
@@ -26,16 +25,15 @@
         </div>
 
         <div class="list-group shadow-sm rounded-3 overflow-hidden">
-            <div class="list-group-item bg-warning text-dark fw-bold"><i class="fas fa-edit"></i> Avaliações</div>
+            <div class="list-group-item bg-warning text-dark fw-semibold"><i class="fas fa-clipboard-list me-2"></i>Avaliações</div>
             {{#each exams}}
             <a href="/exams/{{this.id}}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                {{this.title}} <span class="badge bg-danger rounded-pill">{{this.duration_minutes}} min</span>
+                {{this.title}} <span class="badge badge-grade-low rounded-pill">{{this.duration_minutes}} min</span>
             </a>
             {{/each}}
         </div>
     </div>
 
-    <!-- Area de Visualização Dinâmica -->
     <div class="col-md-9">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb bg-white p-3 rounded-pill shadow-sm">
@@ -47,8 +45,8 @@
         {{#if activeLesson}}
         <div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4">
             <div class="card-body p-4">
-                <h2 class="fw-bold mb-4">{{activeLesson.title}}</h2>
-                
+                <h2 class="fw-medium mb-4">{{activeLesson.title}}</h2>
+
                 <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm bg-dark">
                     {{#if (eq activeLesson.content_type 'video')}}
                         <video controls class="w-100">
@@ -62,7 +60,7 @@
 
                 <div class="mt-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="fw-bold mb-0">Materiais da aula</h5>
+                        <h5 class="fw-medium mb-0">Materiais da aula</h5>
                         <span class="text-muted small">{{activeLessonArchiveCount}} arquivo(s)</span>
                     </div>
 
@@ -74,24 +72,24 @@
                                 <strong>{{this.title}}</strong>
                                 <span class="text-muted small d-block">{{this.original_name}}</span>
                             </span>
-                            <span class="badge bg-primary-subtle text-primary">{{this.file_size_label}}</span>
+                            <span class="badge bg-warning">{{this.file_size_label}}</span>
                         </a>
                         {{else}}
                         <div class="list-group-item text-muted">Esta aula ainda nao possui arquivos anexados.</div>
                         {{/each}}
                     </div>
                 </div>
-                
+
                 <div class="mt-4 d-flex justify-content-between align-items-center bg-light p-3 rounded shadow-sm border">
                     <div>
                         {{#if activeLesson.completed}}
-                        <span class="text-success fw-bold"><i class="fas fa-check-circle fs-4 align-middle"></i> Aula Concluída!</span>
+                        <span class="text-success fw-semibold"><i class="fas fa-check-circle fs-4 align-middle"></i> Aula Concluída!</span>
                         {{else}}
                         <span class="text-muted">Ainda não marcou como concluída.</span>
                         {{/if}}
                     </div>
                     <form action="/courses/{{course.id}}/lesson/{{activeLesson.id}}/complete" method="POST">
-                        <button type="submit" class="btn btn-{{#if activeLesson.completed}}outline-success{{else}}success{{/if}} rounded-pill fw-bold px-4 shadow-sm">
+                        <button type="submit" class="btn {{#if activeLesson.completed}}btn-success{{else}}btn-primary{{/if}} px-4 shadow-sm">
                             <i class="fas fa-check"></i> Marcar como Concluída
                         </button>
                     </form>

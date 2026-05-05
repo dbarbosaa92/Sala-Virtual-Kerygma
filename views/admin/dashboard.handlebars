@@ -460,19 +460,19 @@
     .admin-nav .list-group-item {
         border: none;
         transition: all 0.2s;
-        color: #4b5563 !important;
-        font-weight: 600;
+        color: var(--text-color) !important;
+        font-weight: 500;
         background-color: transparent;
     }
     .admin-nav .list-group-item:hover {
-        background-color: #f3f4f6 !important;
-        color: #4F46E5 !important;
+        background-color: rgba(26, 43, 92, 0.05) !important;
+        color: var(--navy) !important;
         padding-left: 1.75rem !important;
     }
     .admin-nav .list-group-item.active {
-        background-color: #4F46E5 !important;
-        color: #FFFFFF !important;
-        border-left: 4px solid #F59E0B !important;
+        background-color: var(--navy) !important;
+        color: var(--gold) !important;
+        border-left: 4px solid var(--gold) !important;
         padding-left: 1.75rem !important;
     }
     .sticky-top {
@@ -480,10 +480,10 @@
     }
     .mini-avatar {
         width: 32px; height: 32px;
-        background: linear-gradient(135deg, #1a73e8, #0d47a1);
+        background: linear-gradient(135deg, var(--navy), var(--navy-hover));
         border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
-        font-weight: 800; font-size: 0.85rem; color: #fff;
+        font-weight: 600; font-size: 0.85rem; color: var(--gold);
         flex-shrink: 0;
     }
 </style>
